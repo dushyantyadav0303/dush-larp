@@ -11,12 +11,24 @@ const app = new App({
 (async () => {
     app.event('member_joined_channel', async ({ event, say }) => {
     if (event.channel === process.env.CHANNEL_ID) {
-        await say(`Welcome to the channel, <@${event.user}>!`);
+        await say(`Welcome to the dush<@${event.user}>!`);
     }
 
     });
 
+app.message("pat", async ({ say }) => {
+    await say("pat pat pat :pet-yayayaya: ");
+});
 
+app.message("pet me", async ({ say }) => {
+    await say("pat pat pat :pet-yayayaya: ");
+});
+
+app.message("roll a dice", async ({ event, say }) => {
+    await say(`:dice-roll: Rolling a dice....`);
+    const number = Math.floor(Math.random() * 6) + 1;
+    await say(`<@${event.user}>! rolled ${number}!`);
+});
 
 
     await app.start(process.env.PORT || 3000);
